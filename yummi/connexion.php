@@ -11,11 +11,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require 'includes/header.php'; ?>
 <h2 class="bangers grand">BIENVENUE CHEZ TOI!</h2>
-<form class="carte" method="post"><?= csrf_champ() ?><h3>Connexion</h3>
+<form method="post"><?= csrf_champ() ?>
+<div class="carte"><h3>Connexion</h3>
 <?php if ($err): ?><p class="erreur" role="alert"><?= h($err) ?></p><?php endif; ?>
-<label for="nom">Nom d'utilisateur</label><input id="nom" name="nom" autocomplete="username" required>
-<label for="mail">Mail</label><input id="mail" name="mail" type="email" autocomplete="email" required>
-<label for="mdp">Mot de passe</label><input id="mdp" name="mdp" type="password" autocomplete="current-password" required>
-<p><a class="lien lien-clair" href="#">Mot de passe oublié</a></p>
+<label for="nom">Nom d'utilisateur</label><input id="nom" name="nom" autocomplete="username" value="<?= h($_POST['nom'] ?? '') ?>" required>
+<label for="mail">Mail</label><input id="mail" name="mail" type="email" autocomplete="email" value="<?= h($_POST['mail'] ?? '') ?>" required>
+<label for="mdp">Mot de passe</label><input id="mdp" name="mdp" type="password" autocomplete="current-password" required></div>
+<p><a class="lien" href="#">Mot de passe oublié</a></p>
 <div class="boutons"><a class="btn btn-contour" href="inscription.php">S'Inscrire</a><button class="btn btn-bleu">Valider</button></div></form>
 <?php require 'includes/footer.php';
