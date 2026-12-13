@@ -7,7 +7,7 @@ $theme = $theme ?? 'creme'; $titre = $titre ?? ''; $titre_cache = $titre_cache ?
 <title><?= $titre ? h($titre) . ' – ' : '' ?>Yummi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;700;900&family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>">
 </head>
 <body class="theme-<?= h($theme) ?>">
 <a class="skip" href="#contenu">Aller au contenu</a>

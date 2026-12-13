@@ -20,7 +20,7 @@ function icone(string $n): string {
         'loupe' => '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
         'plus' => '<path d="M12 4v16M4 12h16"/>',
         'coeur' => '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
-        'chef' => '<path d="M5 18a7 7 0 0 1 14 0z"/><path d="M3 21h18"/><circle cx="12" cy="7" r="2"/>',
+        'chef' => '<path d="M7 21v-6.6A4.5 4.5 0 1 1 8.2 5.6a4 4 0 0 1 7.6 0 4.5 4.5 0 1 1 1.2 8.8V21z"/><path d="M7 17.5h10M10 12v2.5M14 12v2.5"/>',
         'partager' => '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-4M8.3 13l7.4 4"/>',
         'corbeille' => '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
         'palette' => '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h3A3 3 0 0 0 21 12 9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
@@ -50,8 +50,14 @@ function carte(PDO $pdo, array $r, string $mode = 'liste'): void {
       <form method="post" action="<?= $mode === 'favoris' ? 'favori.php' : 'supprimer.php' ?>" class="en-ligne">
         <?= csrf_champ() ?><input type="hidden" name="id" value="<?= (int)$r['id_recette'] ?>"><input type="hidden" name="retour" value="<?= $mode === 'favoris' ? 'favoris.php' : 'profil.php' ?>">
         <button class="ico-btn" aria-label="<?= $mode === 'favoris' ? 'Retirer des favoris' : 'Supprimer' ?> <?= h($r['titre_recette']) ?>"><?= icone('corbeille') ?></button>
+<?php endif; ?>
       </form>
     </div>
+    <?php if ($mode === 'profil'): $fav = est_favori($pdo, (int)$_SESSION['id'], (int)$r['id_recette']); ?>
+<form method="post" action="favori.php" class="en-ligne">
+  <?= csrf_champ() ?><input type="hidden" name="id" value="<?= (int)$r['id_recette'] ?>"><input type="hidden" name="retour" value="profil.php">
+  <button class="ico-btn coeur<?= $fav ? ' actif' : '' ?>" aria-label="Favori"><?= icone('coeur') ?></button>
+</form>
     <?php endif; ?>
   </div>
   <?php if ($mode !== 'favoris' && $mode !== 'profil'): ?>

@@ -27,24 +27,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $theme = in_array($u['couleur'] ?? '', $themes, true) ? $u['couleur'] : 'bleu';
 $suiv = $themes[(array_search($theme, $themes) + 1) % 3];
+$couleur = $theme; $theme = 'sombre';
 $titre = 'Profil'; $titre_cache = true;
-$liste = recettes($pdo, ['auteur' => $_SESSION['id']], 20);
-require 'includes/header.php'; ?>
+$liste = recettes($pdo, ['auteur' => $_SESSION['id']], 20);require 'includes/header.php'; ?>
+<div class="profil profil-<?= h($couleur) ?>">
 <section class="profil-tete">
-  <?php if (!empty($u['photo_profil'])): ?><img class="slot slot-avatar-grand" src="<?= h($u['photo_profil']) ?>" alt="Ma photo de profil" style="object-fit:cover">
-  <?php else: ?><span class="slot slot-avatar-grand" role="img" aria-label="Pas encore de photo de profil"></span><?php endif; ?>
-  <a class="ico-btn palette" href="?theme=<?= $suiv ?>" aria-label="Changer la couleur du profil"><?= icone('palette') ?></a>
-  <p class="bangers">Chef/fe “<?= h($_SESSION['nom'] ?? 'utilisateur') ?>”</p>
-  <p><?= h($u['mail'] ?? '') ?></p>
-  <form method="post" enctype="multipart/form-data"><?= csrf_champ() ?>
-    <label for="photo">Ma photo (JPG, PNG, WebP – 2 Mo max)</label>
-    <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" required>
-    <button class="btn btn-bleu">Enregistrer</button>
-  </form>
-  <?php if ($erreur): ?><p class="erreur" role="alert"><?= h($erreur) ?></p><?php endif; ?>
+  <div class="avatar-zone">
+    <span class="toque"><?= icone('chef') ?></span>
+    <label class="avatar-choix" for="photo" title="Changer ma photo">
+      <?php if (!empty($u['photo_profil'])): ?><img class="avatar" src="<?= h($u['photo_profil']) ?>" alt="">
+      <?php else: ?><span class="avatar"></span><?php endif; ?>
+      <span class="sr-only">Changer ma photo de profil</span>
+    </label>
+    <a class="ico-btn palette" href="?theme=<?= $suiv ?>" aria-label="Changer la couleur du profil"><?= icone('palette') ?></a>
+    <form id="form-photo" method="post" enctype="multipart/form-data"><?= csrf_champ() ?>
+      <input class="sr-only" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
+    </form>
+  </div>
+  <div class="bloc bloc-identite">
+    <p class="nom">Chef/fe “<?= h($_SESSION['nom'] ?? 'utilisateur') ?>”</p>
+    <p class="mail"><?= h($u['mail'] ?? '') ?></p>
+    <?php if ($erreur): ?><p class="erreur" role="alert"><?= h($erreur) ?></p><?php endif; ?>
+  </div>
 </section>
-<section aria-labelledby="mes-recettes"><h2 id="mes-recettes">Mes recettes</h2>
+<section class="bloc" aria-labelledby="mes-recettes"><h2 id="mes-recettes">Mes recettes</h2>
 <?php foreach ($liste as $r) carte($pdo, $r, 'profil'); ?>
-<?php if (!$liste): ?><p><a class="lien lien-clair" href="ajouter.php">Ajoute ta première recette</a></p><?php endif; ?>
-<p class="centre"><a class="lien lien-clair" href="deconnexion.php">Se déconnecter</a></p></section>
+<?php if (!$liste): ?><p class="vide">Ici s’afficheront vos futures créations culinaires !</p><?php endif; ?>
+</section>
+<p class="centre"><a class="lien lien-clair deconnexion" href="deconnexion.php">Se déconnecter</a></p>
+</div>
 <?php require 'includes/footer.php';

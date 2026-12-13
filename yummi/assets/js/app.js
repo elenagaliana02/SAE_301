@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   // Formulaire d'ajout en 6 étapes
+  const photo = document.querySelector('#form-photo input[type=file]');
+if (photo) photo.addEventListener('change', () => photo.form.submit());
   const f = document.getElementById('form-ajout'); if (!f) return;
   document.documentElement.classList.add('js');
   const etapes = [...f.querySelectorAll('.etape')], retour = f.querySelector('#retour'), suiv = f.querySelector('#suivant'), val = f.querySelector('#valider'), etat = f.querySelector('#etat-etape');
