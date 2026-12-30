@@ -14,9 +14,11 @@ require 'includes/header.php';
 
 <!--La barre de recherche-->
 <form class="barre barre-rose" action="resultats.php" method="get" role="search">
+  <div class="champ">
+  <button type="submit" class="btn-loupe" aria-label="Lancer la recherche"><img class="ico" src="assets/img/icons/search-little-green.svg" alt=""></button>
   <label class="sr-only" for="q">Rechercher une recette</label>
   <input type="search" id="q" name="q" placeholder="Rechercher">
-  <button type="submit" class="btn-loupe" aria-label="Lancer la recherche"><?= icone('loupe') ?></button>
+  </div>
 </form>
 
 <ul class="chips">

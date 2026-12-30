@@ -34,9 +34,11 @@ function emplacement_image(string $classe = '', string $alt = 'Emplacement photo
 function barre_recherche(string $q = ''): void { ?>
 <form class="barre" action="resultats.php" method="get" role="search">
   <a class="btn btn-bleu" href="filtres.php">Filtres</a>
+  <div class="champ">
+  <button type="submit" class="btn-loupe" aria-label="Lancer la recherche"><img class="ico" src="assets/img/icons/search-little-beige.svg" alt=""></button>
   <label class="sr-only" for="q">Rechercher une recette</label>
-  <input type="search" id="q" name="q" value="<?= h($q) ?>" placeholder="Rechercher">
-  <button type="submit" class="btn-loupe" aria-label="Lancer la recherche"><?= icone('loupe') ?></button>
+  <input type="search" id="q" name="q" value="<?= h($q) ?>" placeholder="Rechercher" class="barre-blue">
+  </div>
 </form>
 <?php }
 function carte(PDO $pdo, array $r, string $mode = 'liste'): void {

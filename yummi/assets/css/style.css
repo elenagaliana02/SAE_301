@@ -310,7 +310,7 @@ h3 {
 
 .btn-bleu {
   background: var(--bleu);
-  color: #fff
+  color: var(--creme);
 }
 
 .btn-contour {
@@ -365,36 +365,61 @@ h3 {
 /* barre de recherche */
 .barre {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px
+  margin-bottom: 16px;
 }
+
+.champ {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--ciel);
+}
+
+.barre-rose .champ { background: var(--rose); }
+
+.champ:focus-within { outline: 3px solid var(--bleu); }
 
 .barre input {
   flex: 1;
+  width: 0;  
   min-width: 0;
+  margin: 0;
   border: 0;
   border-radius: 999px;
-  padding: 8px 14px;
-  background: var(--ciel);
-  font: inherit
+  padding: 10px 0;
+  background: transparent;
+  font: inherit; 
+  color: var(--fonce);
+  outline: none;
 }
 
-.barre-rose input {
+.barre-rose input, .barre-rose input::placeholder {
   background: var(--rose);
   color: #fff
 }
 
-.barre-rose input::placeholder {
-  color: #fff
+.barre input::placeholder {
+  color: var(--fonce); 
+  opacity: .6;
 }
 
 .btn-loupe {
+  display: flex;
   background: none;
   border: 0;
+  padding: 0;
   color: var(--fonce);
   cursor: pointer
 }
+
+.btn-loupe .ico { width: 26px; height: 26px; }
 
 /* recherche */
 .chips {
@@ -794,3 +819,57 @@ textarea {
 .carte .coeur{color:var(--creme)}
 .ico-btn.actif .ico{fill:currentColor}
 .carte .coeur.actif{color:var(--rose)}
+
+/* ===== Couleurs de la barre de recherche selon la page ===== */
+
+/*Changer les couleurs de la barre de recherche et le bouton filtres avec les écritures sur la page d'accueil*/
+.theme-creme .barre:not(.barre-rose) .champ {
+  background: var(--bleu);
+}
+.theme-creme .barre:not(.barre-rose) .champ input {
+  color: var(--creme);
+}
+.theme-creme .barre:not(.barre-rose) .champ input::placeholder {
+  color: var(--creme);
+  opacity: .8;
+}
+.theme-creme .barre:not(.barre-rose) .btn-loupe {
+  color: var(--creme);
+}
+
+/*Changer les couleurs de la barre de recherche et le bouton filtres avec les écritures sur la page Résultat*/
+.theme-vert .barre .btn {
+  background: var(--fonce);
+  border-color: var(--fonce);
+  color: var(--creme);
+}
+.theme-vert .barre .champ {
+  background: var(--fonce);
+}
+.theme-vert .barre .champ input {
+  color: var(--creme);
+}
+.theme-vert .barre .champ input::placeholder {
+  color: var(--creme);
+  opacity: .8;
+}
+.theme-vert .barre .btn-loupe {
+  color: var(--creme);
+}
+
+/*Changer les couleurs de la barre de recherche et le bouton filtres avec les écritures sur la page Filtres*/
+.theme-sombre .barre .btn {
+  background: var(--ciel);
+  border-color: var(--ciel);
+  color: var(--fonce);
+}
+.theme-sombre .barre .champ input {
+  color: var(--fonce);
+}
+.theme-sombre .barre .champ input::placeholder {
+  color: var(--fonce);
+  opacity: .7;
+}
+.theme-sombre .barre .btn-loupe {
+  color: var(--fonce);
+}
